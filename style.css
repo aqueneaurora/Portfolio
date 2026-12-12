@@ -118,12 +118,3 @@ a:focus-visible,button:focus-visible{outline:3px solid #b9a6e8;outline-offset:3p
 #fairy{filter:drop-shadow(0 0 2px #b0538a) drop-shadow(0 0 10px #fff)}
 #fairy.link{filter:drop-shadow(0 0 3px #7a2f62) drop-shadow(0 0 14px #d9629c)}
 #fairy.link svg{opacity:.6}
-/* phones: keep the top menu on one line */
-.brand,.nav nav a{white-space:nowrap}
-.nav nav{display:flex;flex-shrink:0}
-@media(max-width:600px){
-  .nav{padding:.8rem 4vw;gap:2vw}
-  .brand{font-size:clamp(1.05rem,5.6vw,1.6rem)}
-  .nav nav a{margin-left:3vw;font-size:clamp(.72rem,3.5vw,1rem)}
-  .nav nav a:first-child{margin-left:0}
-}
