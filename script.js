@@ -1,11 +1,11 @@
-// ===== 1. DAFTAR PROYEK — ganti isinya dengan portofolio kamu =====
+// ===== 1. PROJECT LIST — replace with your own work =====
 const projects = [
-  { title:"Website Toko Bunga", cat:"Web", desc:"Landing page responsif untuk toko bunga lokal.", tags:["HTML","CSS"], link:"#" },
-  { title:"Aplikasi To-Do", cat:"App", desc:"Pengelola tugas harian dengan penyimpanan lokal.", tags:["JavaScript"], link:"#" },
-  { title:"Poster Musim Semi", cat:"Desain", desc:"Ilustrasi digital bertema taman dan kolam.", tags:["Figma"], link:"#" },
-  { title:"Blog Pribadi", cat:"Web", desc:"Blog sederhana dengan tema pastel.", tags:["HTML","CSS","JS"], link:"#" },
-  { title:"Kalkulator Cuaca", cat:"App", desc:"Menampilkan prakiraan cuaca dari API publik.", tags:["API","JS"], link:"#" },
-  { title:"Logo Kolam Teratai", cat:"Desain", desc:"Identitas visual untuk kafe bernuansa alam.", tags:["Branding"], link:"#" }
+  { title:"Flower Shop Website", cat:"Web", desc:"A responsive landing page for a local flower shop.", tags:["HTML","CSS"], link:"#" },
+  { title:"To-Do App", cat:"App", desc:"A daily task manager with local storage.", tags:["JavaScript"], link:"#" },
+  { title:"Spring Poster", cat:"Design", desc:"A digital illustration with a garden and pond theme.", tags:["Figma"], link:"#" },
+  { title:"Personal Blog", cat:"Web", desc:"A simple blog with a pastel theme.", tags:["HTML","CSS","JS"], link:"#" },
+  { title:"Weather App", cat:"App", desc:"Shows weather forecasts from a public API.", tags:["API","JS"], link:"#" },
+  { title:"Lotus Pond Logo", cat:"Design", desc:"Visual identity for a nature-themed café.", tags:["Branding"], link:"#" }
 ];
 const grads = [
   "linear-gradient(135deg,#f9c6dc,#c9b6ee)","linear-gradient(135deg,#b9dcf5,#d8c8f0)",
@@ -13,18 +13,18 @@ const grads = [
   "linear-gradient(135deg,#c8d4f6,#bfe3d0)","linear-gradient(135deg,#e5c8ef,#aed3ee)"
 ];
 
-// ===== 2. Render kartu + filter =====
+// ===== 2. Render cards + filters =====
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
-const cats = ["Semua", ...new Set(projects.map(p => p.cat))];
-function render(cat="Semua"){
-  grid.innerHTML = projects.map((p,i)=>({p,i})).filter(({p})=>cat==="Semua"||p.cat===cat).map(({p,i})=>`
+const cats = ["All", ...new Set(projects.map(p => p.cat))];
+function render(cat="All"){
+  grid.innerHTML = projects.map((p,i)=>({p,i})).filter(({p})=>cat==="All"||p.cat===cat).map(({p,i})=>`
     <article class="card">
       <div class="thumb" style="--g:${grads[i%grads.length]}"><span>${p.cat}</span></div>
       <div class="body">
         <h3>${p.title}</h3><p>${p.desc}</p>
         <div class="tags">${p.tags.map(t=>`<i>${t}</i>`).join("")}</div>
-        <a href="${p.link}" target="_blank" rel="noopener">Lihat proyek</a>
+        <a href="${p.link}" target="_blank" rel="noopener">View project</a>
       </div>
     </article>`).join("");
 }
@@ -37,7 +37,7 @@ filters.addEventListener("click", e=>{
 render();
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-// ===== 3. Daun teratai di kolam =====
+// ===== 3. Lily pads on the pond =====
 const pads = document.getElementById("pads");
 const lily = (flower)=>`<svg viewBox="0 0 100 50"><ellipse cx="50" cy="32" rx="46" ry="15" fill="#8fc39a"/><ellipse cx="50" cy="30" rx="40" ry="11" fill="#a9d6b0"/><path d="M50 32 L94 28" stroke="#fff" stroke-opacity=".4"/>${flower?`<g transform="translate(50 22)"><ellipse rx="6" ry="14" fill="#f7bcd6" transform="rotate(-50)"/><ellipse rx="6" ry="14" fill="#f7bcd6" transform="rotate(50)"/><ellipse rx="6" ry="15" fill="#fbd3e5"/><circle r="3" cy="-2" fill="#fbe7a0"/></g>`:""}</svg>`;
 for(let i=0;i<9;i++){
@@ -48,24 +48,26 @@ for(let i=0;i<9;i++){
   pads.appendChild(d);
 }
 
-// ===== 4. Riak air saat klik =====
+// ===== 4. Water ripple on click =====
 document.addEventListener("click", e=>{
   const r=document.createElement("div");
   r.className="ripple"; r.style.left=e.clientX+"px"; r.style.top=e.clientY+"px";
   document.body.appendChild(r); setTimeout(()=>r.remove(),1600);
 });
 
-// ===== 5. Peri mengikuti kursor =====
+// ===== 5. Fairy cursor =====
 const fairy=document.getElementById("fairy");
-let tx=innerWidth/2, ty=innerHeight/2, fx=tx, fy=ty, t=0;
-addEventListener("pointermove", e=>{tx=e.clientX; ty=e.clientY});
-(function fly(){
-  t+=.04; fx+=(tx-fx)*.06; fy+=(ty-fy)*.06;
-  fairy.style.transform=`translate(${fx+24}px,${fy+Math.sin(t)*10-10}px)`;
-  requestAnimationFrame(fly);
-})();
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  addEventListener("pointermove", e=>{
+    // 28 = half the fairy size (56px), so its center sits on the pointer
+    fairy.style.transform=`translate(${e.clientX-28}px,${e.clientY-28}px)`;
+    fairy.classList.toggle("link", !!e.target.closest("a,button"));
+    document.documentElement.classList.add("fairy-on");
+  });
+  document.documentElement.addEventListener("mouseleave", ()=>document.documentElement.classList.remove("fairy-on"));
+}
 
-// ===== 6. Kilau cahaya & kelopak yang melayang =====
+// ===== 6. Floating sparkles and petals =====
 const cv=document.getElementById("sparkles"), cx=cv.getContext("2d");
 let W,H; const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight}; fit(); addEventListener("resize",fit);
 const cols=["255,255,255","247,198,221","207,228,255","230,217,255","247,227,165"];
